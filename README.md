@@ -27,7 +27,6 @@ The output becomes HIGH only when reset is LOW and all other inputs are HIGH.
 
 ## Project Files
 - `logic_specification.v` – Verilog design source.
-- `logic_specification_tb.v` – Simulation testbench.
 - `practice-data.csv` – Original supplied practice dataset.
 - `data-dictionary.csv` – Input field descriptions.
 - `validation-template.csv` – Supplied validation template.
@@ -42,7 +41,7 @@ The output becomes HIGH only when reset is LOW and all other inputs are HIGH.
 - GitHub
 
 ## Learning Outcomes
-Gained practical understanding of Verilog implementation, combinational logic design, testbench development, simulation and functional verification.
+Gained practical understanding of Verilog implementation, combinational logic design, simulation and functional verification.
 
 ## Assumptions and Limitations
 - The design uses active-HIGH reset.
