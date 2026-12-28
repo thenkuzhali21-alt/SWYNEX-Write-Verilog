@@ -1,0 +1,69 @@
+# Design Assumptions and Limitations
+
+## 1. Project Overview
+This project implements a basic digital controller logic specification using the supplied synthetic practice dataset.
+
+## 2. Input Assumptions
+
+The design uses four binary inputs:
+
+- `reset`
+- `enable`
+- `input_a`
+- `input_b`
+
+The output is `output_y`.
+
+All valid hardware inputs are assumed to have either logic 0 or logic 1.
+
+## 3. Reset Assumption
+
+Reset is treated as an active-HIGH signal.
+
+- When `reset = 1`, the output is LOW.
+- When `reset = 0`, the output depends on the other inputs.
+
+## 4. Clock Assumption
+
+The implemented logic is combinational.
+
+Therefore, no clock signal is required. The output responds to changes in the input conditions after normal combinational propagation delay.
+
+## 5. Boolean Expression
+
+`output_y = (~reset) & enable & input_a & input_b`
+
+The output becomes HIGH only when:
+
+- `reset = 0`
+- `enable = 1`
+- `input_a = 1`
+- `input_b = 1`
+
+For all other valid input combinations, the output is LOW.
+
+## 6. Validation Assumptions
+
+Three validation categories are considered:
+
+1. Normal case: All inputs are valid binary values.
+2. Missing-input case: A missing value is represented by a software-side marker (`-1`) during input validation.
+3. Constraint-violation case: A value outside the allowed binary range (0 or 1), such as `2`, is rejected before applying it to the hardware design.
+
+The missing and invalid values are checked by the testbench validation procedure. They are not actual values that the one-bit hardware inputs can represent.
+
+## 7. Limitations
+
+- The design demonstrates basic combinational logic only.
+- No clocked or sequential operation is implemented.
+- The design does not include physical hardware interfacing.
+- Missing and invalid input detection is performed in the testbench validation procedure, not by the one-bit hardware circuit itself.
+
+## 8. Reproduction Instructions
+
+1. Open the Verilog design file.
+2. Open the testbench file in a compatible Verilog simulator.
+3. Compile and run the simulation.
+4. Check the console output for test results.
+5. Open the generated waveform file, if supported, to inspect signal transitions.
+6. Refer to `truth_table.csv` and `validation_results.csv` to compare expected and observed results.
