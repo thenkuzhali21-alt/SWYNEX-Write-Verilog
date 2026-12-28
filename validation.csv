@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Output = 1,Output = 1,pass,evidence/validation.png
+T02,Missing or empty input,Reject invalid input,Reject invalid input,pass,evidence/validation.png
+T03,Constraint violation,Reject invalid input,Reject invalid input,pass,evidence/validation.png
